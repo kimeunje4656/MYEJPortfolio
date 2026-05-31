@@ -1,0 +1,25 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+
+a{
+text-decoration: none;
+
+
+}
+li{
+    list-style: none;
+}
+
+.flex{
+
+    display: flex;
+}
+
+.w_1920{
+    width: 100%;
+    max-width:1440px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}

@@ -1,0 +1,949 @@
+body {
+  margin: 0;
+  background-color: black;
+  overflow-x: auto;
+}
+
+header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 101px;
+}
+
+header > div {
+  background-color: rgba(34, 34, 34, 0.7);
+  width: 100%;
+  max-width: 1473px;
+  height: 101px;
+  display: flex;
+  align-items: center;
+  margin: 0 auto;
+  position: fixed;
+  z-index: 99999;
+}
+
+header div ul {
+  list-style: none;
+  display: flex;
+  gap: 150px;
+  padding: 0;
+  margin: 0 auto;
+}
+
+header div ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 20px;
+  transition: color 0.3s;
+  font-weight: bold;
+}
+
+header div ul li a:hover {
+  color: #FF4514;
+}
+
+/*SEC1*/
+
+.sec1 {
+  position: relative; 
+  width: 100%; 
+  height: 1300px; 
+  padding-bottom: 155px;
+ 
+}
+
+.lemon {
+  position: absolute;
+  bottom: 70px;     
+  left: 100px; 
+   cursor: pointer; 
+}
+
+
+.sand{
+  position: absolute;
+  right: 30px;
+   cursor: pointer;
+}
+
+.green{
+  position: absolute;
+  right: 200px;
+  bottom: 150px;
+  cursor: pointer;
+}
+
+.cat{
+  position: absolute;
+  top: 400px;
+  left: 700px;
+}
+
+
+
+.tl1{
+    background-image: url(./../img/lemon\ con\ 3.png);
+  background-repeat: no-repeat;
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  top: 90%; 
+  left: 0%;
+  z-index: 10;
+  transition: opacity 0.3s ease, visibility 0.3s ease; 
+  width: 650px;
+  height: 500px;
+
+
+}
+
+.tooltip-text1{
+  padding-top: 70px;
+  color: white;
+  font-size: 16px;
+  text-align: center;
+  padding-right: 60px;
+  padding-left: 50px;
+}
+
+.tooltip-text0{
+  padding-top: 70px;
+  color: white;
+  font-size: 16px;
+  text-align: center;
+  padding-right: 55px;
+ 
+}
+
+
+.tooltip-text1>SPAN{
+  color: black;
+  font-weight: bold;
+}
+
+.tooltip-text0>SPAN{
+  color: black;
+  font-weight: bold;
+}
+
+
+.tl2{
+  background-image: url(./../img/sandwitch\ con\ 1.png);
+  background-repeat: no-repeat;
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  top: 70%; 
+  left: 0%;
+  z-index: 10;
+  transition: opacity 0.3s ease, visibility 0.3s ease; 
+  width: 600px;
+  height: 500px;
+
+}
+
+
+.tl3 {
+  background-image: url(./../img/green\ con\ 4.png);
+  background-repeat: no-repeat;
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  top: 70%; 
+  left: -20%;
+  z-index: 10;
+  transition: opacity 0.3s ease, visibility 0.3s ease; 
+  width: 600px;
+  height: 500px;
+}
+
+
+/* 마우스를 올렸을 때 말풍선 부드럽게 보여줌 */
+.lemon:hover .tl1,
+.sand:hover .tl2,
+.green:hover .tl3 {
+  opacity: 1;
+  visibility: visible;
+}
+
+/*텍스트 모션 part*/
+.text-list {
+  position: absolute;
+  top: 50%;
+  left: 98px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #FF4514;
+  font-family: sans-serif;
+  font-weight: bold;
+  font-size: 96px;
+  gap: 10px;
+  text-align: left;
+}
+
+.text-list p {
+  opacity: 0;
+  transform: translateX(-50px);
+  animation: slideIn 0.4s ease-out forwards;
+}
+
+/* 순차적 지연 (각 p 태그에 nth-child로 딜레이 차등 적용) */
+.text-list p:nth-child(1) { animation-delay: 1s; }
+.text-list p:nth-child(2) { animation-delay: 0.2s; }
+.text-list p:nth-child(3) { animation-delay: 0.3s; }
+.text-list p:nth-child(4) { animation-delay: 0.4s; }
+.text-list p:nth-child(5) { animation-delay: 0.5s; }
+.text-list p:nth-child(6) { animation-delay: 0.6s; }
+.text-list p:nth-child(7) { animation-delay: 0.7s; }
+.text-list p:nth-child(8) { animation-delay: 0.8s; }
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/*end*/
+
+.text-list2 {
+position: absolute;
+font-size: 64px;
+font-weight: 300;
+color: white;
+text-align: center;
+top: 100%;
+left: 250px;
+}
+
+
+/*이모지 움직이는 part*/
+
+
+.scroll-fade-up {
+  opacity: 0;
+  animation: none;
+}
+
+
+.scroll-fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+   animation: bounceFadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bounceFadeUp {
+   0% {
+    opacity: 0;
+    transform: translateY(100px) scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-20px) scale(1.05);
+  }
+  70% {
+    transform: translateY(10px) scale(0.98);
+  }
+  85% {
+    transform: translateY(-5px) scale(1.02);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.text-list2>P>span{
+  font-weight: bold;
+}
+
+/*SEC2*/
+
+.sec2{
+  position: relative;
+  width: 100%; 
+  height: 1100px; 
+  
+}
+
+.sec2>h2{
+  position: absolute;
+  top: 500px;
+  color: white;
+  font-size: 80px;
+  padding-left: 166px;
+}
+
+.facept{
+  position: absolute;
+  top: 700px;
+  padding-left: 166px;
+}
+
+.intro>h2{
+position: absolute;
+top: 690px;
+padding-left: 677px;
+color: #FF4514;
+font-size: 64px;
+}
+
+.intro p{
+  position: absolute;
+  color: white;
+  font-size: 31px;
+  top: 790px;
+  padding-left: 677px;
+}
+
+.intro>p>span{
+  color: #FF4514;
+  font-weight: bold;
+}
+
+.line{
+  position: absolute;
+  top: 900px;
+  padding-left: 677px;
+}
+
+
+.date1{
+  position: absolute;
+  top: 870px;
+  left: 800px;
+}
+
+
+.date1 h3{
+
+  color: white;
+  font-size: 32px;
+}
+
+.date1 p{
+  color: white;
+  font-size: 24px
+}
+
+.date2 h3{
+  color: white;
+  font-size: 32px;
+}
+
+.date2 p{
+  color: white;
+  font-size: 24px;
+}
+
+.date2{
+  position: absolute;
+  left: 800px;
+  top: 1060px;
+}
+
+.eduimg{
+  position: absolute;
+  padding-left: 1141px;
+  top: 980px;
+}
+
+.date3{
+  position: absolute;
+  padding-left: 1250px;
+  top: 960px;
+}
+
+.date3 h2{
+  color: white;
+  font-size: 24px;
+  padding-bottom: 10px;
+}
+
+.date3 h3{
+  color: white;
+  font-size: 32px;
+}
+
+.date3 p{
+  color: white;
+  font-size: 24px;
+}
+
+/*SEC3*/
+
+.sec3{
+  width: 100%; 
+  height: 800px;
+ position: relative;
+ 
+}
+
+.sec3 h2{
+  position: absolute;
+  top: 300px;
+  color: white;
+  font-size: 40px;
+  padding-left: 190px;
+  
+}
+
+.skimg{
+  display: flex;
+  gap: 15px;
+  padding-left: 190px;
+  padding-top: 400px;
+}
+
+/*SEC4*/
+
+.sec4{
+   width: 100%; 
+  height: 900px; 
+  overflow: hidden;
+  position: relative;
+}
+
+.sec4 h2{
+  color: white;
+  font-size: 80px;
+  padding-left: 182px;
+
+}
+
+.Group1 {
+  width: 1816px;
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding-left: 178px;
+  padding-top: 100px;
+  transition: transform 0.3s ease;
+}
+
+.Group1:hover {
+  transform: translateX(-120px); /* 원하는 이동 거리 */
+}
+
+
+.Group1 > div {
+  width: 424px;
+  height: 428px;
+  background-color: #222222; 
+  transition: background-color 0.3s ease;
+ 
+}
+.Group1 > div:hover {
+  background-color: #FF4514;
+}
+
+.fd h2{
+  font-size: 64px;
+  padding-left: 40px;
+  padding-top: 64px;
+
+}
+
+.fd p{
+  color: white;
+  font-size: 24px;
+  padding-left: 40px;
+  padding-top: 180px;
+}
+
+.note{
+  padding-left: 207px;
+  position: absolute;
+  top: 10%;
+
+}
+
+.sd h2{
+  font-size: 64px;
+  padding-left: 40px;
+  padding-top: 64px;
+}
+
+.sd p{
+  color: white;
+  font-size: 24px;
+  padding-left: 40px;
+  padding-top: 180px;
+}
+
+.coffee{
+  padding-left: 207px;
+  position: absolute;
+  top: 10%;
+}
+
+.td h2{
+  font-size: 64px;
+  padding-left: 40px;
+  padding-top: 64px;
+}
+
+.td p{
+  color: white;
+  font-size: 24px;
+  padding-left: 40px;
+  padding-top: 180px;
+}
+
+
+.ld h2{
+  font-size: 64px;
+  padding-left: 40px;
+  padding-top: 64px;
+
+}
+
+.ld p{
+  color: white;
+  font-size: 24px;
+  padding-left: 40px;
+  padding-top: 180px;
+
+}
+
+.bag{
+  padding-left: 200px;
+  position: absolute;
+  top: 13%;
+}
+
+.Group1 > div {
+  opacity: 0;
+  transform: translateX(100px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* 보일 때 상태 */
+.Group1 > div.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/*SEC5*/
+
+.sec5{
+  width: 100%; 
+  height: 1200px; 
+}
+
+.sec5 h2{
+  font-size: 80px;
+  padding-left: 182px;
+  color: white;
+  padding-bottom: 120px;
+}
+
+.Group2{
+  display: flex;
+  gap: 70px;
+  padding-left: 163px;
+}
+
+
+.somiziclass h3{
+  color: white;
+  font-size: 36px;
+  padding-top: 20px;
+}
+
+.somiziclass{
+  padding-left: 163px;
+}
+
+.wt{
+  color: white;
+  font-size: 20px;
+  padding-top: 10px;
+}
+
+.use-wrapper {
+  display: flex;
+  gap: 20px; 
+  color: #8C8C8C;
+  font-size: 20px;
+  padding-top: 20px;
+}
+
+.use {
+  margin: 0;
+}
+
+
+.but1{
+  padding-top: 20px;
+  display: flex;
+  gap: 20px;
+}
+
+
+.site, .git {
+  width: 140px;
+  height: 60px;
+  display: flex;               /* Flexbox 적용 */
+  justify-content: center;     /* 가로 가운데 정렬 */
+  align-items: center;         /* 세로 가운데 정렬 */
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.site {
+  background-color: #FF4514;
+}
+
+.site a {
+  color: white;
+  text-decoration: none;
+}
+
+.git {
+  background-color: white;
+}
+
+.git a {
+  color: black;
+  text-decoration: none;
+}
+
+
+.artclass{
+  color: white;
+  font-size: 36px;
+  padding-top: 20px;
+}
+
+.class{
+  display: flex;
+  gap: 150px;
+}
+
+
+/*SEC6*/
+
+.sec6{
+  width: 100%; 
+  height: 2200px; 
+  position: relative;
+}
+
+.sec6 h2{
+  color: white;
+  font-size: 80px;
+  padding-left: 163px;
+  padding-bottom: 120px;
+}
+
+.image-grid1{
+  display: flex;
+  padding-left: 163px;
+  gap: 65px;
+}
+
+
+.image-grid2{
+  display: flex;
+  padding-left: 163px;
+  gap: 65px;
+  padding-top: 150px;
+}
+
+.weird img {
+  width: 730px;
+  height: 500px; /* 비율 유지를 위해 자동 */
+}
+
+
+.saveusclass{
+  padding-left: 163px;
+}
+
+.saveusclass h3{
+ color: white;
+  font-size: 36px;
+  padding-top: 20px;
+}
+
+.st{
+   color: white;
+  font-size: 20px;
+  padding-top: 10px;
+}
+
+.st1{
+   color: white;
+  font-size: 20px;
+  padding-top: 10px;
+  padding-bottom: 21px;
+
+}
+
+
+.st2{
+   color: white;
+  font-size: 20px;
+  padding-top: 10px;
+  padding-bottom: 40px;
+
+}
+
+
+.use-wrapper1{
+   display: flex;
+  gap: 20px; 
+  color: #8C8C8C;
+  font-size: 20px;
+  padding-top: 20px;
+
+}
+.but2{
+  padding-top: 20px;
+
+}
+.click {
+  width: 140px;
+  height: 60px;
+  display: flex;               /* Flexbox 적용 */
+  justify-content: center;     /* 가로 가운데 정렬 */
+  align-items: center;         /* 세로 가운데 정렬 */
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  color: white;
+   background-color: #FF4514;
+   cursor: pointer;
+}
+
+
+
+.doriginclass h3{
+ color: white;
+  font-size: 36px;
+  padding-top: 20px;
+}
+
+.wkgp{
+  display: flex;
+  gap: 100px;
+}
+
+.skinovelclass{
+  padding-left: 163px;
+}
+
+.skinovelclass h3{
+  color: white;
+  font-size: 36px;
+  padding-top: 20px;
+}
+
+.wkgp2{
+  display: flex;
+  gap: 140px;
+}
+
+.interiaclass h3{
+  color: white;
+  font-size: 36px;
+  padding-top: 20px;
+}
+
+
+/*FOOTER*/
+
+footer{
+  width: 100%;
+  height: 400px; 
+  background-color: #FF4514;
+  position: relative;
+}
+
+footer h3{
+  font-size: 36px;
+  padding-top: 100px;
+  padding-left: 120px;
+}
+
+footer p{
+  font-size: 24px;
+  padding-left: 120px;
+  padding-top: 50px;
+}
+
+.cont{
+  padding-left: 1387px;
+  position: absolute;
+  top: 20%;
+}
+
+.cont h2{
+  font-size: 36px;
+  right: 6%;
+  position: absolute;
+}
+
+.cont2{
+  padding-top: 50px;
+}
+
+.cn{
+  font-weight: bold;
+}
+
+
+/*footer end*/
+
+
+
+.saveusclick{
+  width: 100%;
+  height:100vh;
+  background-color: black;
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 99999;
+  overflow-y: scroll;
+}
+
+
+.closebut{
+  position: absolute;
+  right: 5%;
+   top: 20px;
+   cursor: pointer; 
+ 
+}
+
+.blackbox1{
+  padding-left: 400px;
+  padding-bottom: 40px;
+  padding-top: 40px;
+}
+
+.blackgroup{
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding-left: 200px;
+ 
+}
+
+
+
+.doriginclick {
+  width: 100%;
+  height:100vh;
+  background-color: black;
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 99999;
+  overflow-y: scroll;
+}
+
+
+.closebut{
+  position: absolute;
+  right: 5%;
+   top: 20px;
+   cursor: pointer; 
+ 
+}
+
+.dorigin1{
+  padding-left: 400px;
+  padding-bottom: 40px;
+  padding-top: 40px;
+}
+
+.dorigingroup{
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding-left: 200px;
+ 
+}
+
+.skinovelclick{
+  width: 100%;
+  height:100vh;
+  background-color: black;
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 99999;
+   overflow-y: scroll;
+}
+
+
+.closebut{
+  position: absolute;
+  right: 5%;
+   top: 20px;
+   cursor: pointer; 
+ 
+}
+
+.skinovel1{
+  padding-left: 500px;
+  padding-bottom: 40px;
+  padding-top: 40px;
+}
+
+.skinovelgroup{
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding-left: 200px;
+  
+ 
+}
+.skinovelgroup img {
+  width: 500PX;
+  height: auto;
+}
+
+
+
+.spatiaclick{
+  width: 100%;
+  height:100vh;
+  background-color: black;
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 99999;
+  overflow-y: scroll;
+}
+
+
+.closebut{
+  position: absolute;
+  right: 5%;
+   top: 20px;
+   cursor: pointer; 
+ 
+}
+
+.spatia1{
+  padding-left: 500px;
+  padding-bottom: 40px;
+  padding-top: 40px;
+}
+
+.spatiagroup{
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding-left: 200px;
+  
+}
+
